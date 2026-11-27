@@ -1,0 +1,16 @@
+# Railway configuration (alternative to railway.json)
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+startCommand = "node src/index.js"
+healthcheckPath = "/health"
+healthcheckTimeout = 100
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
+
+# Volume persistant pour la session WhatsApp + base de données
+[volumes]
+session_auth = "/app/session_auth"
+bot_data = "/app/bot_data"

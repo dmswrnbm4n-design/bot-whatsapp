@@ -1,0 +1,55 @@
+# Git
+.git
+.gitignore
+
+# Dépendances
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environnement
+.env
+.env.local
+.env.*.local
+
+# Sessions & Data (persistés via volumes Railway)
+session_auth/
+auth_info/
+bot_data/
+
+# Logs
+*.log
+bot_startup.log
+
+# Tests & Coverage
+coverage/
+.nyc_output/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Railway
+railway.json
+
+# Fichiers temporaires
+*.tmp
+*.temp
+test.webm
+test_yt.bat
+
+# Build
+dist/
+build/

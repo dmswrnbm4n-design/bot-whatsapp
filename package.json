@@ -1,20 +1,33 @@
 {
-  "name": "bot-whatsapp",
-  "version": "1.0.0",
-  "description": "Bot WhatsApp avec anti view-once et plus",
+  "name": "whatsapp-advanced-bot",
+  "version": "2.0.0",
+  "description": "Enterprise-grade WhatsApp bot with AI, SQLite, and Web Dashboard",
   "type": "module",
-  "main": "index.js",
+  "main": "src/index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "dashboard": "node src/dashboard/server.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
-    "@whiskeysockets/baileys": "^7.0.0-rc14",
+    "@libsql/client": "^0.14.0",
+    "@whiskeysockets/baileys": "^6.7.13",
+    "axios": "^1.7.9",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "node-cron": "^3.0.3",
     "pino": "^10.4.0",
+    "qrcode": "^1.5.4",
     "qrcode-terminal": "^0.12.0",
     "sharp": "^0.35.5",
-    "yt-dlp-exec": "^1.0.2"
+    "socket.io": "^4.8.1",
+    "winston": "^3.17.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
   }
 }
