@@ -67,6 +67,17 @@ async function startBot() {
   // Initialize database
   initDatabase();
 
+  // Reset bans on startup if env var is set (useful for Railway deploy without console access)
+  if (process.env.RESET_DB_ON_START === 'true') {
+    try {
+      const { db } = await import('./database/db.js');
+      await db.execute(`UPDATE users SET is_banned = 0, is_muted = 0 WHERE is_banned = 1 OR is_muted = 1`);
+      logger.info('✅ Bans et mutes réinitialisés (RESET_DB_ON_START=true)');
+    } catch (err) {
+      logger.warn('Échec reset bans', { error: err.message });
+    }
+  }
+
   // Start dashboard
   startDashboard();
 
